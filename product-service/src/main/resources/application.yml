@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: product-service
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak-client:
+            client-id: keycloak-credentials-client
+            client-secret: Dr7ZwpcCNmPF13qOzK1zvHyczLbRQBPU
+            authorization-grant-type: client_credentials
+            scope: openid
+        provider:
+          keycloak-client:
+            issuer-uri: http://localhost:9090/realms/jsm
+            token-uri: http://localhost:9090/realms/jsm/protocol/openid-connect/token
+
+server:
+  port: 8050
+
+resourceserver:
+  port: http://localhost:8090
